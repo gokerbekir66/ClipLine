@@ -45,46 +45,46 @@
 |:---:|:---:|
 | ![Settings — light](docs/screenshots/settings-light.png) | ![Settings — dark](docs/screenshots/settings-dark.png) |
 
-## Windows
+## Install
 
-**Requirements:** Windows 10/11 and the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
+### Windows
 
-Clone and run:
-
-```powershell
-git clone https://github.com/gokerbekir66/ClipLine.git
-```
+Open **PowerShell** and paste:
 
 ```powershell
-cd ClipLine\ClipLine-Windows
+irm https://github.com/gokerbekir66/ClipLine/releases/latest/download/install-windows.ps1 | iex
 ```
 
-```powershell
-dotnet run
+It installs ClipLine in your user folder (no admin rights needed), adds it to the Start menu and starts it.
+
+### macOS
+
+Open **Terminal** and paste:
+
+```bash
+curl -fsSL https://github.com/gokerbekir66/ClipLine/releases/latest/download/install-mac.sh | bash
 ```
 
-Build a standalone release (single `ClipLine.exe`, no .NET install needed on the target PC):
+It installs ClipLine into Applications and starts it (macOS 13 or newer, Apple Silicon and Intel).
 
-```powershell
-dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
-```
+Or download the ZIP for your system from the [latest release](https://github.com/gokerbekir66/ClipLine/releases/latest).
 
-The app then runs from `publish\ClipLine.exe`.
+Run the same command again to update.
 
-Useful flags:
+## Build from source
+
+- **Windows:** you need the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0). In the `ClipLine-Windows` folder, run `dotnet run`.
+- **macOS:** you need the Xcode Command Line Tools. In the `ClipLine-macOS` folder, run `bash build.sh --run`.
+
+<details>
+<summary>Startup flags and file locations (Windows)</summary>
 
 | Flag | What it does |
 |---|---|
 | `--open` | Opens the line right after start |
 | `--settings` | Opens the settings window at start |
 | `--export-icon <dir>` | Writes `AppIcon-1024.png` and `ClipLine.ico` to `<dir>` |
-| `--demo <dir> --lang en --theme Dark` | Shows only the images in `<dir>` and writes nothing to disk (used for these screenshots) |
-
-```powershell
-dotnet run -- --open
-```
-
-Where it keeps its files:
+| `--demo <dir> --lang en --theme Dark` | Shows only the images in `<dir>` and writes nothing to disk |
 
 | What | Path |
 |---|---|
@@ -92,47 +92,7 @@ Where it keeps its files:
 | Log | `%LOCALAPPDATA%\ClipLine\clipline.log` |
 | Clipboard captures | `%LOCALAPPDATA%\ClipLine\Clips` |
 
-## macOS
-
-**Requirements:** macOS 13 or newer, and the Xcode Command Line Tools. No Xcode project is needed.
-
-```bash
-xcode-select --install
-```
-
-```bash
-git clone https://github.com/gokerbekir66/ClipLine.git
-```
-
-```bash
-cd ClipLine/ClipLine-macOS
-```
-
-To build `ClipLine.app` (a universal binary for Apple Silicon and Intel) into `build/`:
-
-```bash
-bash build.sh
-```
-
-To build and launch it:
-
-```bash
-bash build.sh --run
-```
-
-To build it, copy it into `/Applications` and launch it:
-
-```bash
-bash build.sh --install
-```
-
-The app is ad-hoc signed. On the first launch, macOS may say it can't verify the developer. Right-click `ClipLine.app`, choose **Open**, then choose **Open** again. You can also run:
-
-```bash
-xattr -dr com.apple.quarantine /Applications/ClipLine.app
-```
-
-On macOS the right-click menu on a card also opens with Ctrl + click or a two-finger tap.
+</details>
 
 ## Project layout
 
