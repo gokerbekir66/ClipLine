@@ -57,10 +57,14 @@ public sealed class AppSettings
         return s;
     }
 
+    /// <summary>Demo mode (--demo): settings live in memory only, nothing is written.</summary>
+    [System.Text.Json.Serialization.JsonIgnore] public bool InMemoryOnly { get; set; }
+
     public void Save()
     {
         try
         {
+            if (InMemoryOnly) { Changed?.Invoke(); return; }
             Directory.CreateDirectory(AppPaths.ConfigDir);
             File.WriteAllText(FilePath, JsonSerializer.Serialize(this, Json));
         }

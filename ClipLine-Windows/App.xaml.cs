@@ -33,11 +33,27 @@ public partial class App : Application
         }
 
         _settings = AppSettings.Load();
+        // --demo <dir> [--lang en] [--theme Dark]: show only <dir>, change nothing on disk (for README screenshots)
+        int di = Array.IndexOf(e.Args, "--demo");
+        bool demo = di >= 0 && di + 1 < e.Args.Length;
+        if (demo)
+        {
+            ScreenshotWatcher.DemoFolder = Path.GetFullPath(e.Args[di + 1]);
+            _settings.InMemoryOnly = true;
+            _settings.WatchDesktop = false;
+            _settings.CustomFolder = null;
+            _settings.CaptureClipboard = false;
+            _settings.FirstRun = false;
+            int li = Array.IndexOf(e.Args, "--lang");
+            if (li >= 0 && li + 1 < e.Args.Length) _settings.Language = e.Args[li + 1];
+            int ti = Array.IndexOf(e.Args, "--theme");
+            if (ti >= 0 && ti + 1 < e.Args.Length && Enum.TryParse<AppTheme>(e.Args[ti + 1], true, out var th)) _settings.Theme = th;
+        }
         Loc.Set(_settings.Language);
         ThemeManager.Apply(_settings.Theme);
         ThemeManager.WatchSystem(() => _settings.Theme);
 
-        _mutex = new Mutex(true, "ClipLine.SingleInstance.v1", out bool created);
+        _mutex = new Mutex(true, demo ? "ClipLine.Demo" : "ClipLine.SingleInstance.v1", out bool created);
         if (!created)
         {
             MessageBox.Show(Loc.T("AlreadyRunning"), "ClipLine");

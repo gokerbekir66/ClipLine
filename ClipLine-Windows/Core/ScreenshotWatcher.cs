@@ -40,8 +40,12 @@ public sealed class ScreenshotWatcher : IDisposable
 
     public static string DesktopFolder => Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
 
+    /// <summary>Set by --demo: the only folder that is read and watched.</summary>
+    public static string? DemoFolder { get; set; }
+
     public static List<string> ActiveFolders(AppSettings s)
     {
+        if (DemoFolder != null) return new List<string> { DemoFolder };
         var list = new List<string> { ScreenshotsFolder };
         if (s.WatchDesktop) list.Add(DesktopFolder);
         if (!string.IsNullOrWhiteSpace(s.CustomFolder)) list.Add(s.CustomFolder!);
@@ -55,6 +59,7 @@ public sealed class ScreenshotWatcher : IDisposable
             Directory.Exists(dir) ? Directory.EnumerateFiles(dir).Where(IsImage) : Enumerable.Empty<string>();
 
         var files = new List<string>();
+        if (DemoFolder != null) return Images(DemoFolder).ToList();
         try
         {
             files.AddRange(Images(ScreenshotsFolder));
