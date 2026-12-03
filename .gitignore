@@ -1,0 +1,7 @@
+bin/
+obj/
+.vs/
+*.user
+ClipLine-macOS/build/
+*.app
+.DS_Store

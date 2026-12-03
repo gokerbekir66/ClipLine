@@ -1,0 +1,35 @@
+<Window x:Class="ClipLine.UI.EdgeTabWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ClipLine Edge"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Topmost="True" ShowInTaskbar="False" ResizeMode="NoResize" ShowActivated="False"
+        Width="10" Height="60">
+    <Border x:Name="Tab" CornerRadius="0,6,6,0" BorderThickness="0,1,1,1" Cursor="Hand">
+        <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#6A2A2B33" Offset="0"/>
+                <GradientStop Color="#7A1B1C22" Offset="1"/>
+            </LinearGradientBrush>
+        </Border.Background>
+        <Border.BorderBrush>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#70FFFFFF" Offset="0"/>
+                <GradientStop Color="#20FFFFFF" Offset="1"/>
+            </LinearGradientBrush>
+        </Border.BorderBrush>
+        <Grid>
+            <Path x:Name="Arrow" Data="M 0,0 L 3,3.5 L 0,7"
+                  Stroke="#F5FFFFFF" StrokeThickness="1.5"
+                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                  HorizontalAlignment="Center" VerticalAlignment="Center"
+                  RenderTransformOrigin="0.5,0.5" Margin="0,0,1,0">
+                <Path.RenderTransform>
+                    <RotateTransform x:Name="ArrowRotate" Angle="0"/>
+                </Path.RenderTransform>
+            </Path>
+            <Ellipse x:Name="Dot" Width="4" Height="4" Fill="#FF5AC8FA"
+                     HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,6,1,0" Opacity="0"/>
+        </Grid>
+    </Border>
+</Window>
