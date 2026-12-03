@@ -83,5 +83,16 @@ enum Loc {
         "SpeedSlow": ("Langzaam", "Slow", "Yavaş"),
         "SpeedNormal": ("Normaal", "Normal", "Normal"),
         "SpeedFast": ("Snel", "Fast", "Hızlı"),
+        "ChkAutoUpdate": ("Automatisch op updates controleren", "Check for updates automatically", "Güncellemeleri otomatik denetle"),
+        "UpdCheck": ("Nu controleren", "Check now", "Şimdi denetle"),
+        "UpdChecking": ("Controleren…", "Checking…", "Denetleniyor…"),
+        "UpdLatest": ("Je hebt de nieuwste versie.", "You have the latest version.", "En son sürümü kullanıyorsun."),
+        "UpdAvailable": ("Versie {0} is beschikbaar.", "Version {0} is available.", "{0} sürümü hazır."),
+        "UpdInstall": ("Nu bijwerken", "Update now", "Şimdi güncelle"),
+        "UpdInstalling": ("Update wordt geïnstalleerd…", "Installing update…", "Güncelleme kuruluyor…"),
+        "UpdFailed": ("Kon niet op updates controleren.", "Could not check for updates.", "Güncellemeler denetlenemedi."),
+        "TrayUpdate": ("Bijwerken naar {0}", "Update to {0}", "{0} sürümüne güncelle"),
+        "BalloonUpdTitle": ("ClipLine-update beschikbaar", "ClipLine update available", "ClipLine güncellemesi var"),
+        "BalloonUpdText": ("Versie {0} staat klaar. Klik hier om bij te werken.", "Version {0} is ready. Click here to update.", "{0} sürümü hazır. Güncellemek için tıkla."),
     ]
 }

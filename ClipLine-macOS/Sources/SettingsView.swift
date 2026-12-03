@@ -3,6 +3,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @ObservedObject var settings: AppSettings
+    @ObservedObject var updater = Updater.shared
     var close: () -> Void
 
     private var langBinding: Binding<String> {
@@ -60,6 +61,7 @@ struct SettingsView: View {
                     Toggle(Loc.t("ChkAlwaysTab"), isOn: $settings.data.alwaysShowTab)
                     Toggle(Loc.t("ChkHover"), isOn: $settings.data.openOnHover)
                     Toggle(Loc.t("ChkDesktop"), isOn: $settings.data.watchDesktop)
+                    Toggle(Loc.t("ChkAutoUpdate"), isOn: $settings.data.checkUpdates)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(8)
@@ -81,9 +83,16 @@ struct SettingsView: View {
             }
 
             HStack {
-                Text("ClipLine 1.0.0")
-                    .font(.caption).foregroundColor(.secondary)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("ClipLine \(updater.current)")
+                    if !updateStatus.isEmpty { Text(updateStatus) }
+                }
+                .font(.caption).foregroundColor(.secondary)
                 Spacer()
+                Button(updater.updateAvailable ? Loc.t("UpdInstall") : Loc.t("UpdCheck")) {
+                    if updater.updateAvailable { updater.install() } else { updater.check() }
+                }
+                .disabled(updater.checking || updater.installing)
                 Button(Loc.t("Done"), action: close).keyboardShortcut(.defaultAction)
             }
 
@@ -95,6 +104,14 @@ struct SettingsView: View {
         }
         .padding(22)
         .frame(width: 500)
+    }
+
+    private var updateStatus: String {
+        if updater.installing { return Loc.t("UpdInstalling") }
+        if updater.checking { return Loc.t("UpdChecking") }
+        if updater.updateAvailable, let v = updater.latest { return Loc.t("UpdAvailable").replacingOccurrences(of: "{0}", with: v) }
+        if updater.failed { return Loc.t("UpdFailed") }
+        return updater.latest == nil ? "" : Loc.t("UpdLatest")
     }
 
     private func row<C: View>(_ title: String, _ sub: String, @ViewBuilder control: () -> C) -> some View {

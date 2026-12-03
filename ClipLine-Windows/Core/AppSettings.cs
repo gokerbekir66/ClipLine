@@ -30,6 +30,7 @@ public sealed class AppSettings
     public bool WatchDesktop { get; set; } = true;
     public string? CustomFolder { get; set; }
     public bool FirstRun { get; set; } = true;
+    public bool CheckUpdates { get; set; } = true;
 
     public event Action? Changed;
 

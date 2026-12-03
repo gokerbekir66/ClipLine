@@ -9,6 +9,7 @@ public partial class SettingsWindow : Window
 {
     private readonly AppSettings _s;
     private bool _loading = true;
+    private bool _checking, _checkFailed, _installing;
 
     private static readonly WindLevel[] Winds = { WindLevel.Off, WindLevel.Light, WindLevel.Medium };
     private static readonly DeploySpeed[] Speeds = { DeploySpeed.Slow, DeploySpeed.Normal, DeploySpeed.Fast };
@@ -29,6 +30,7 @@ public partial class SettingsWindow : Window
         TabCheck.IsChecked = _s.AlwaysShowTab;
         HoverCheck.IsChecked = _s.OpenOnHover;
         DesktopCheck.IsChecked = _s.WatchDesktop;
+        UpdateCheck.IsChecked = _s.CheckUpdates;
 
         MaxCombo.SelectionChanged += (_, _) => Apply(() => _s.MaxItems = (int)MaxCombo.SelectedItem);
         WindCombo.SelectionChanged += (_, _) => { if (WindCombo.SelectedIndex >= 0) Apply(() => _s.Wind = Winds[WindCombo.SelectedIndex]); };
@@ -39,7 +41,7 @@ public partial class SettingsWindow : Window
             if (LangCombo.SelectedIndex < 0) return;
             Apply(() => _s.Language = LangCombo.SelectedIndex == 0 ? null : Loc.Languages[LangCombo.SelectedIndex - 1].code);
         };
-        foreach (var cb in new[] { ClipboardCheck, AutoStartCheck, TabCheck, HoverCheck, DesktopCheck })
+        foreach (var cb in new[] { ClipboardCheck, AutoStartCheck, TabCheck, HoverCheck, DesktopCheck, UpdateCheck })
         {
             cb.Checked += OnCheck;
             cb.Unchecked += OnCheck;
@@ -52,11 +54,13 @@ public partial class SettingsWindow : Window
         };
         ResetFolderButton.Click += (_, _) => { Apply(() => _s.CustomFolder = null); RefreshFolder(); };
         DoneButton.Click += (_, _) => Close();
+        UpdateButton.Click += OnUpdateClick;
 
         Loc.Changed += OnLanguageChanged;
         ThemeManager.Changed += OnThemeChanged;
+        Updater.Changed += RefreshUpdate;
         SourceInitialized += (_, _) => Native.SetDarkTitleBar(this, ThemeManager.IsDark);
-        Closed += (_, _) => { Loc.Changed -= OnLanguageChanged; ThemeManager.Changed -= OnThemeChanged; };
+        Closed += (_, _) => { Loc.Changed -= OnLanguageChanged; ThemeManager.Changed -= OnThemeChanged; Updater.Changed -= RefreshUpdate; };
         _loading = false;
     }
 
@@ -97,11 +101,13 @@ public partial class SettingsWindow : Window
         TabCheck.Content = Wrap(Loc.T("ChkAlwaysTab"));
         HoverCheck.Content = Wrap(Loc.T("ChkHover"));
         DesktopCheck.Content = Wrap(Loc.T("ChkDesktop"));
+        UpdateCheck.Content = Wrap(Loc.T("ChkAutoUpdate"));
         SecFolderText.Text = Loc.T("SecFolder");
         PickFolderButton.Content = Loc.T("Pick");
         ResetFolderButton.Content = Loc.T("Default");
         DoneButton.Content = Loc.T("Done");
-        VersionText.Text = $"ClipLine {typeof(SettingsWindow).Assembly.GetName().Version?.ToString(3)}";
+        VersionText.Text = $"ClipLine {Updater.CurrentText}";
+        RefreshUpdate();
 
         LangCombo.Items.Clear();
         LangCombo.Items.Add($"{Loc.T("Auto")} ({Loc.Resolve(null).ToUpperInvariant()})");
@@ -133,8 +139,40 @@ public partial class SettingsWindow : Window
         _s.AlwaysShowTab = TabCheck.IsChecked == true;
         _s.OpenOnHover = HoverCheck.IsChecked == true;
         _s.WatchDesktop = DesktopCheck.IsChecked == true;
+        _s.CheckUpdates = UpdateCheck.IsChecked == true;
         RefreshFolder();
     });
+
+    private async void OnUpdateClick(object sender, RoutedEventArgs e)
+    {
+        if (Updater.UpdateAvailable)
+        {
+            _installing = true;
+            RefreshUpdate();
+            Updater.Install();
+            return;
+        }
+        _checking = true;
+        _checkFailed = false;
+        RefreshUpdate();
+        var result = await Updater.CheckAsync();
+        _checking = false;
+        _checkFailed = result == null;
+        RefreshUpdate();
+    }
+
+    private void RefreshUpdate()
+    {
+        UpdateStatus.Text =
+            _installing ? Loc.T("UpdInstalling") :
+            _checking ? Loc.T("UpdChecking") :
+            Updater.UpdateAvailable ? string.Format(Loc.T("UpdAvailable"), Updater.Latest!.ToString(3)) :
+            _checkFailed ? Loc.T("UpdFailed") :
+            Updater.Latest != null ? Loc.T("UpdLatest") : "";
+        UpdateStatus.Visibility = UpdateStatus.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+        UpdateButton.Content = Updater.UpdateAvailable ? Loc.T("UpdInstall") : Loc.T("UpdCheck");
+        UpdateButton.IsEnabled = !_checking && !_installing;
+    }
 
     private void Apply(Action change)
     {

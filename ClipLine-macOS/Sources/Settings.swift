@@ -60,12 +60,13 @@ struct SettingsData: Codable, Equatable {
     var watchDesktop = true
     var customFolder: String? = nil
     var firstRun = true
+    var checkUpdates = true
 
     enum CodingKeys: String, CodingKey {
         case maxItems = "MaxItems", wind = "Wind", speed = "Speed", theme = "Theme", language = "Language", tabPosition = "TabPosition",
              launchAtStartup = "LaunchAtStartup",
              captureClipboard = "CaptureClipboard", openOnHover = "OpenOnHover", alwaysShowTab = "AlwaysShowTab",
-             watchDesktop = "WatchDesktop", customFolder = "CustomFolder", firstRun = "FirstRun"
+             watchDesktop = "WatchDesktop", customFolder = "CustomFolder", firstRun = "FirstRun", checkUpdates = "CheckUpdates"
     }
 
     init() {}
@@ -85,6 +86,7 @@ struct SettingsData: Codable, Equatable {
         watchDesktop = (try? c.decode(Bool.self, forKey: .watchDesktop)) ?? true
         customFolder = try? c.decode(String.self, forKey: .customFolder)
         firstRun = (try? c.decode(Bool.self, forKey: .firstRun)) ?? true
+        checkUpdates = (try? c.decode(Bool.self, forKey: .checkUpdates)) ?? true
     }
 }
 

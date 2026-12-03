@@ -20,6 +20,8 @@ public partial class App : Application
     private ClotheslineWindow _line = null!;
     private SettingsWindow? _settingsWindow;
     private bool _lastAlwaysShowTab;
+    private System.Windows.Threading.DispatcherTimer? _updateTimer;
+    private string? _notifiedVersion;
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -104,7 +106,9 @@ public partial class App : Application
             toggle: () => _line.Toggle(),
             settings: ShowSettings,
             openFolder: OpenScreenshotsFolder,
-            quit: Quit);
+            quit: Quit,
+            update: Updater.Install);
+        if (!demo) StartUpdateChecks();
 
         _settings.Changed += OnSettingsChanged;
         _ = _store.LoadInitialAsync(ScreenshotWatcher.InitialFiles(_settings));
@@ -119,6 +123,28 @@ public partial class App : Application
         if (e.Args.Any(a => a.Equals("--settings", StringComparison.OrdinalIgnoreCase))) ShowSettings();
         if (e.Args.Any(a => a.Equals("--open", StringComparison.OrdinalIgnoreCase)))
             Dispatcher.BeginInvoke(new Action(() => _line.Open()), System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+    }
+
+    /// <summary>First check 15 s after start, then every 6 hours (only while "check automatically" is on).</summary>
+    private void StartUpdateChecks()
+    {
+        Updater.Changed += OnUpdateState;
+        _updateTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(15) };
+        _updateTimer.Tick += (_, _) =>
+        {
+            _updateTimer.Interval = TimeSpan.FromHours(6);
+            if (_settings.CheckUpdates) _ = Updater.CheckAsync();
+        };
+        _updateTimer.Start();
+    }
+
+    private void OnUpdateState()
+    {
+        var v = Updater.UpdateAvailable ? Updater.Latest!.ToString(3) : null;
+        _tray?.SetUpdate(v);
+        if (v == null || v == _notifiedVersion) return;
+        _notifiedVersion = v;
+        _tray?.Balloon(Loc.T("BalloonUpdTitle"), string.Format(Loc.T("BalloonUpdText"), v), Updater.Install);
     }
 
     private void OnSettingsChanged()

@@ -10,6 +10,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var line: ClotheslineController!
     private var statusItem: NSStatusItem!
     private var settingsWindow: NSWindow?
+    private var updateTimer: Timer?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         Loc.set(settings.data.language)
@@ -59,6 +60,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         settings.onChange = { [weak self] old in self?.settingsChanged(old) }
         store.loadInitial(ScreenshotWatcher.initialFiles(settings.data))
         buildStatusItem()
+        startUpdateChecks()
 
         if settings.data.firstRun {
             settings.data.firstRun = false
@@ -84,6 +86,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         settingsWindow?.title = Loc.t("SetTitle")
     }
 
+    // ---- updates ------------------------------------------------------------
+
+    /// First check 15 s after launch, then every 6 hours (only while "check automatically" is on).
+    private func startUpdateChecks() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 15) { [weak self] in self?.autoCheck() }
+        updateTimer = Timer.scheduledTimer(withTimeInterval: 6 * 3600, repeats: true) { [weak self] _ in self?.autoCheck() }
+    }
+
+    private func autoCheck() { if settings.data.checkUpdates { Updater.shared.check() } }
+
+    @objc private func installUpdate() { Updater.shared.install() }
+
     // ---- menu bar -----------------------------------------------------------
 
     private func buildStatusItem() {
@@ -101,6 +115,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func makeMenu() -> NSMenu {
         let m = NSMenu()
+        let up = Updater.shared
+        if up.updateAvailable, let v = up.latest {
+            m.addItem(withTitle: Loc.t("TrayUpdate").replacingOccurrences(of: "{0}", with: v),
+                      action: #selector(installUpdate), keyEquivalent: "").target = self
+            m.addItem(.separator())
+        }
         m.addItem(withTitle: Loc.t("TrayToggle"), action: #selector(toggleLine), keyEquivalent: "").target = self
         m.addItem(withTitle: Loc.t("TrayFolder"), action: #selector(openFolderAction), keyEquivalent: "").target = self
         m.addItem(withTitle: Loc.t("TraySettings"), action: #selector(settingsAction), keyEquivalent: ",").target = self

@@ -40,6 +40,7 @@
   - Launch speed: Slow, Normal or Fast.
   - Wind: Off, Light or Medium.
   - Launch at startup, clipboard capture, open on hover, always show the arrow, and a custom folder.
+- **In-app updates.** ClipLine checks GitHub for new releases at start and every 6 hours. When there is one, an **Update to …** item appears in the tray/menu-bar menu, and **Update now** appears in Settings. You can turn the automatic check off.
 
 | Light | Dark |
 |:---:|:---:|

@@ -29,6 +29,11 @@ fi
 
 echo "▸ Bundle"
 cp Info.plist "$APP/Contents/Info.plist"
+# CI passes VERSION (from the git tag) so the app knows its own version for in-app updates
+if [ -n "${VERSION:-}" ]; then
+    /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION" "$APP/Contents/Info.plist"
+    /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $VERSION" "$APP/Contents/Info.plist"
+fi
 
 if [[ -f Resources/AppIcon-1024.png ]]; then
     echo "▸ App icon"
