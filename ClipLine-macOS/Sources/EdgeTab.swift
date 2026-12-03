@@ -53,7 +53,7 @@ final class EdgeTabPanel: NSPanel {
     }
 
     static func clampCenter(_ c: CGFloat) -> CGFloat {
-        let vf = screen.visibleFrame
+        let vf = primaryScreen.visibleFrame
         let hi = vf.maxY - minAbove, lo = vf.minY + minBelow
         return min(max(c, lo), max(lo, hi))
     }
