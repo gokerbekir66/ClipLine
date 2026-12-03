@@ -1,0 +1,58 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Publish
+        shell: pwsh
+        run: |
+          dotnet publish ClipLine-Windows -c Release -r win-x64 --self-contained true `
+            -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -o out
+          Compress-Archive -Path out\ClipLine.exe -DestinationPath ClipLine-win-x64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: ClipLine-win-x64.zip
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        working-directory: ClipLine-macOS
+        run: |
+          bash build.sh
+          ditto -c -k --keepParent build/ClipLine.app ../ClipLine-macos.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: ClipLine-macos.zip
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [windows, macos]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --title "ClipLine ${GITHUB_REF_NAME#v}" --generate-notes \
+            ClipLine-win-x64.zip ClipLine-macos.zip install/install-windows.ps1 install/install-mac.sh
