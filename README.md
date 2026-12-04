@@ -13,6 +13,12 @@
 
 ---
 
+## How it works
+
+![ClipLine demo](docs/demo.gif)
+
+A new screenshot arrives → the arrow appears on the left edge → click it and the line shoots out. Click a card to copy it, drag it into any app, right-click for more, and scroll to move along the line. ([MP4 version](docs/demo.mp4))
+
 ![ClipLine — light theme](docs/screenshots/line-light.png)
 
 ![ClipLine — dark theme](docs/screenshots/line-dark.png)

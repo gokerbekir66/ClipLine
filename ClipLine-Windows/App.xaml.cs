@@ -46,6 +46,7 @@ public partial class App : Application
             _settings.CustomFolder = null;
             _settings.CaptureClipboard = false;
             _settings.FirstRun = false;
+            _settings.TabPosition = 0.3;
             int li = Array.IndexOf(e.Args, "--lang");
             if (li >= 0 && li + 1 < e.Args.Length) _settings.Language = e.Args[li + 1];
             int ti = Array.IndexOf(e.Args, "--theme");
