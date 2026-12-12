@@ -78,6 +78,7 @@
         <Border Style="{StaticResource SettingsCard}">
             <StackPanel>
                 <CheckBox x:Name="ClipboardCheck" Margin="0,2"/>
+                <CheckBox x:Name="ClipTextCheck" Margin="24,2,0,2" IsEnabled="{Binding IsChecked, ElementName=ClipboardCheck}"/>
                 <CheckBox x:Name="AutoStartCheck" Margin="0,8,0,2"/>
                 <CheckBox x:Name="TabCheck" Margin="0,8,0,2"/>
                 <CheckBox x:Name="HoverCheck" Margin="0,8,0,2"/>

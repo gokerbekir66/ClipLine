@@ -31,6 +31,8 @@ public sealed class AppSettings
     public string? CustomFolder { get; set; }
     public bool FirstRun { get; set; } = true;
     public bool CheckUpdates { get; set; } = true;
+    /// <summary>Also capture copies that carry text (Word, Excel, browsers put a picture next to the text).</summary>
+    public bool CaptureTextCopies { get; set; }
 
     public event Action? Changed;
 

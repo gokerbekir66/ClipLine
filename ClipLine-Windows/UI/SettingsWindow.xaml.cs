@@ -26,6 +26,7 @@ public partial class SettingsWindow : Window
         ApplyTexts();
 
         ClipboardCheck.IsChecked = _s.CaptureClipboard;
+        ClipTextCheck.IsChecked = _s.CaptureTextCopies;
         AutoStartCheck.IsChecked = _s.LaunchAtStartup;
         TabCheck.IsChecked = _s.AlwaysShowTab;
         HoverCheck.IsChecked = _s.OpenOnHover;
@@ -41,7 +42,7 @@ public partial class SettingsWindow : Window
             if (LangCombo.SelectedIndex < 0) return;
             Apply(() => _s.Language = LangCombo.SelectedIndex == 0 ? null : Loc.Languages[LangCombo.SelectedIndex - 1].code);
         };
-        foreach (var cb in new[] { ClipboardCheck, AutoStartCheck, TabCheck, HoverCheck, DesktopCheck, UpdateCheck })
+        foreach (var cb in new[] { ClipboardCheck, ClipTextCheck, AutoStartCheck, TabCheck, HoverCheck, DesktopCheck, UpdateCheck })
         {
             cb.Checked += OnCheck;
             cb.Unchecked += OnCheck;
@@ -97,6 +98,7 @@ public partial class SettingsWindow : Window
         WindSub.Text = Loc.T("WindSub");
         SecBehaviorText.Text = Loc.T("SecBehavior");
         ClipboardCheck.Content = Wrap(Loc.T("ChkClipboard"));
+        ClipTextCheck.Content = Wrap(Loc.T("ChkClipText"));
         AutoStartCheck.Content = Wrap(Loc.T("ChkAutostart"));
         TabCheck.Content = Wrap(Loc.T("ChkAlwaysTab"));
         HoverCheck.Content = Wrap(Loc.T("ChkHover"));
@@ -135,6 +137,7 @@ public partial class SettingsWindow : Window
     private void OnCheck(object sender, RoutedEventArgs e) => Apply(() =>
     {
         _s.CaptureClipboard = ClipboardCheck.IsChecked == true;
+        _s.CaptureTextCopies = ClipTextCheck.IsChecked == true;
         _s.LaunchAtStartup = AutoStartCheck.IsChecked == true;
         _s.AlwaysShowTab = TabCheck.IsChecked == true;
         _s.OpenOnHover = HoverCheck.IsChecked == true;

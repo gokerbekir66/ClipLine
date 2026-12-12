@@ -57,6 +57,8 @@ struct SettingsView: View {
             GroupBox(label: Text(Loc.t("SecBehavior")).font(.caption.weight(.semibold))) {
                 VStack(alignment: .leading, spacing: 8) {
                     Toggle(Loc.t("ChkClipboard"), isOn: $settings.data.captureClipboard)
+                    Toggle(Loc.t("ChkClipText"), isOn: $settings.data.captureTextCopies)
+                        .padding(.leading, 18).disabled(!settings.data.captureClipboard)
                     Toggle(Loc.t("ChkAutostart"), isOn: $settings.data.launchAtStartup)
                     Toggle(Loc.t("ChkAlwaysTab"), isOn: $settings.data.alwaysShowTab)
                     Toggle(Loc.t("ChkHover"), isOn: $settings.data.openOnHover)

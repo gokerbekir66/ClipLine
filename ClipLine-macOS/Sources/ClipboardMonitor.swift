@@ -27,6 +27,8 @@ final class ClipboardMonitor {
         guard settings.data.captureClipboard else { return }
         let types = pb.types ?? []
         if types.contains(ClipboardMonitor.selfType) || types.contains(.fileURL) { return }
+        // Word, Excel, browsers … put a picture next to copied text: skip those unless asked for
+        if !settings.data.captureTextCopies, types.contains(where: { [.string, .html, .rtf].contains($0) }) { return }
 
         var png: Data?
         if let d = pb.data(forType: .png) { png = d }

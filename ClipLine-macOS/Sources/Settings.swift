@@ -61,12 +61,13 @@ struct SettingsData: Codable, Equatable {
     var customFolder: String? = nil
     var firstRun = true
     var checkUpdates = true
+    var captureTextCopies = false
 
     enum CodingKeys: String, CodingKey {
         case maxItems = "MaxItems", wind = "Wind", speed = "Speed", theme = "Theme", language = "Language", tabPosition = "TabPosition",
              launchAtStartup = "LaunchAtStartup",
              captureClipboard = "CaptureClipboard", openOnHover = "OpenOnHover", alwaysShowTab = "AlwaysShowTab",
-             watchDesktop = "WatchDesktop", customFolder = "CustomFolder", firstRun = "FirstRun", checkUpdates = "CheckUpdates"
+             watchDesktop = "WatchDesktop", customFolder = "CustomFolder", firstRun = "FirstRun", checkUpdates = "CheckUpdates", captureTextCopies = "CaptureTextCopies"
     }
 
     init() {}
@@ -87,6 +88,7 @@ struct SettingsData: Codable, Equatable {
         customFolder = try? c.decode(String.self, forKey: .customFolder)
         firstRun = (try? c.decode(Bool.self, forKey: .firstRun)) ?? true
         checkUpdates = (try? c.decode(Bool.self, forKey: .checkUpdates)) ?? true
+        captureTextCopies = (try? c.decode(Bool.self, forKey: .captureTextCopies)) ?? false
     }
 }
 

@@ -85,6 +85,7 @@ public static class Loc
         ["LangSub"] = ("Taal van de app", "App language", "Uygulama dili"),
         ["SecBehavior"] = ("GEDRAG", "BEHAVIOUR", "DAVRANIŞ"),
         ["ChkClipboard"] = ("Schermafbeeldingen van het klembord vastleggen (Win + Shift + S)", "Capture screenshots copied to the clipboard (Win + Shift + S)", "Panoya alınan ekran görüntülerini yakala (Win + Shift + S)"),
+        ["ChkClipText"] = ("Ook kopieën met tekst vastleggen (bijv. uit Word, Excel of de browser)", "Also capture copies that contain text (e.g. from Word, Excel or the browser)", "Metin içeren kopyaları da yakala (ör. Word, Excel veya tarayıcıdan)"),
         ["ChkAutostart"] = ("Automatisch starten met Windows", "Start automatically with Windows", "Windows açılışında otomatik başlat"),
         ["ChkAlwaysTab"] = ("Pijltje aan de rand altijd tonen (uit: alleen bij een nieuwe schermafbeelding)", "Always show the edge arrow (off: only after a new screenshot)", "Kenardaki ok her zaman görünsün (kapalı: sadece yeni ekran görüntüsünde)"),
         ["ChkHover"] = ("Lijn openen als de muis het pijltje raakt", "Open the line when the mouse touches the arrow", "Fare kenardaki oka gelince ipi aç"),

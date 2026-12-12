@@ -32,7 +32,7 @@ A new screenshot arrives → the arrow appears on the left edge → click it and
   - The Windows *Screenshots* folder (Win + PrtScn) or the macOS screenshot location (⌘⇧3 / ⌘⇧4).
   - The desktop, if you turn that on.
   - A custom folder of your choice.
-  - The clipboard, for Win + Shift + S and the Snipping Tool.
+  - The clipboard, for Win + Shift + S and the Snipping Tool. Copies that contain text (Word, Excel, the browser …) are skipped unless you turn that on.
 - **Working with a card:**
   - **Click** copies the image, with a little peg hop and a "Copied" toast.
   - **Double-click** opens the image.

@@ -67,6 +67,9 @@ public sealed class ClipboardMonitor : IDisposable
             // Files copied in Explorer carry only FileDrop. The Windows 11 Snipping Tool puts the image AND a
             // FileDrop of its auto-saved file on the clipboard, so FileDrop only disqualifies when no image is present.
             if (!hasImage) return;
+            bool hasText = formats.Contains(DataFormats.UnicodeText) || formats.Contains(DataFormats.Text)
+                           || formats.Contains(DataFormats.Html) || formats.Contains(DataFormats.Rtf);
+            if (hasText && !_settings.CaptureTextCopies) return; // copied text, not a screenshot
 
             byte[]? png = null;
             if (formats.Contains("PNG") && data.GetData("PNG") is MemoryStream pngStream)
